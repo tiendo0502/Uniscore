@@ -146,13 +146,29 @@ Lịch sử phân loại chương trình vào ngành chuẩn hóa.
 Quan hệ và quy tắc: - Một nhóm ngành có nhiều ngành. - Một ngành chuẩn
 hóa có thể liên kết với nhiều chương trình đào tạo của nhiều trường. -
 Một trường có nhiều chương trình đào tạo. - Một chương trình thuộc một
-trường; có thể gắn với một cơ sở nếu thông tin này được công bố. - Các
+trường; có thể tuyển sinh tại một hoặc nhiều cơ sở nếu thông tin này được
+công bố. - Các
 chương trình chuẩn, chất lượng cao, tiên tiến, quốc tế hoặc chương trình
 có định hướng riêng phải giữ danh tính riêng khi trường công bố là các
 chương trình khác nhau. - Mã ngành/mã chương trình có thể thay đổi hoặc
 không thống nhất giữa nguồn; không dùng mã làm định danh bất biến. -
 Việc thay đổi phân loại ngành chuẩn hóa cần lưu lịch sử, không làm mất
 phân loại trước đó.
+
+Danh tính chương trình (chi tiết:
+`docs/design/02-danh-tinh-chuong-trinh-dao-tao.md`):
+
+-   Chương trình đào tạo là một mục tuyển sinh mà trường công bố riêng và
+    duy trì qua các năm. Tên, mã và loại là thuộc tính có lịch sử, không
+    phải danh tính.
+-   Khác loại chương trình, chuyên ngành/định hướng, ngôn ngữ giảng dạy
+    hoặc đối tác liên kết được tuyển sinh riêng thì là chương trình khác.
+-   Chỉ khác tổ hợp, nhóm đối tượng, phương thức, đợt hoặc cơ sở thì vẫn
+    là cùng một chương trình.
+-   Một chương trình có thể có nhiều mã trong cùng một năm.
+-   Tách hoặc gộp thành chương trình mới thì tạo danh tính mới và lưu quan
+    hệ "tách từ", "gộp từ", "nhập vào" hoặc "thay thế". Chương trình cũ
+    vẫn tuyển và giữ tên, loại thì giữ nguyên danh tính.
 
 ### 4.3. Tuyển sinh và điểm
 
@@ -247,6 +263,23 @@ Kết quả ghép nối: - Ghép tự động khi bằng chứng đủ rõ và c
 trạng thái chưa xác định khi không đủ căn cứ. - Không gộp hai chương
 trình chỉ vì tên hoặc mã ngành giống nhau.
 
+Quy tắc ghép chương trình (chi tiết:
+`docs/design/02-danh-tinh-chuong-trinh-dao-tao.md`):
+
+-   Chỉ ghép tự động khi đạt tất cả: trường đã xác định; tên chuẩn hóa
+    trùng tên hiện tại hoặc tên lịch sử đã duyệt; cùng loại chương trình;
+    mã đã biết hoặc nguồn không có mã; chỉ có một ứng viên; không vi phạm
+    quy tắc chặn gộp.
+-   Quy tắc chặn gộp: hai mục được công bố tách biệt trong cùng một năm là
+    hai chương trình khác nhau, trừ khi chỉ khác tổ hợp, nhóm đối tượng,
+    phương thức, đợt hoặc cơ sở.
+-   Cùng tên và loại nhưng khác mã: quản trị viên xác nhận, có thể duyệt
+    theo lô.
+-   Đã rõ chương trình trong năm nhưng chưa đủ căn cứ nối với năm trước:
+    tạo chương trình mới, ghi "nghi liên quan" ở nội bộ. Điểm vẫn được xuất
+    bản nếu đạt các kiểm tra khác.
+-   Chưa rõ chương trình ngay trong năm đó: chuyển xem xét, không xuất bản.
+
 ## 6. Nguyên tắc dữ liệu công khai
 
 -   Chỉ hiển thị dữ liệu đã xác minh và xuất bản.
@@ -255,6 +288,10 @@ trình chỉ vì tên hoặc mã ngành giống nhau.
 -   Thể hiện rõ năm, trường, chương trình, phương thức, đợt, tiêu chí và
     thang điểm.
 -   Chỉ so sánh các điểm có ngữ cảnh và thang điểm tương thích.
+-   Hiển thị tên chương trình theo năm của kết quả; tìm được bằng cả tên
+    cũ và mã cũ.
+-   Chỉ nối đường xu hướng trong cùng một danh tính chương trình. Quan hệ
+    tách, gộp, thay thế hiển thị dưới dạng ghi chú có liên kết.
 -   Không trình bày điểm sàn như điểm chuẩn. Điểm sàn được lưu thành kết
     quả riêng; MVP chưa hiển thị công khai.
 -   Không suy diễn dữ liệu còn thiếu.
@@ -307,6 +344,9 @@ Chỉ tạo phiên bản mới khi nội dung thay đổi:
 14. Không công bố chỉ tiêu hoặc chỉ tiêu không phân tách theo chương
     trình.
 15. Nguồn chỉ công bố điểm sàn/ngưỡng nhận hồ sơ, không phải điểm chuẩn.
+
+Trường hợp 3, 4 và 5 (ở cấp chương trình) đã có quy tắc xử lý trong
+`docs/design/02-danh-tinh-chuong-trinh-dao-tao.md`.
 
 Các trường hợp chưa đủ căn cứ không được tự suy đoán để xuất bản.
 
