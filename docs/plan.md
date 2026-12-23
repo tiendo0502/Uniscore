@@ -1,11 +1,8 @@
 # UniScore --- Project Plan
 
-> **Trạng thái:** Giai đoạn thiết kế\
+> **Trạng thái:** Đang triển khai MVP (xem mục 11)\
 > **Phạm vi tài liệu:** Kế hoạch sản phẩm, kiến trúc tổng thể và thiết
-> kế nghiệp vụ logic\
-> **Lưu ý:** Tài liệu này chưa bao gồm code, database schema vật lý,
-> migration, API implementation, crawler implementation hoặc triển khai
-> thực tế.
+> kế nghiệp vụ logic. Chi tiết kỹ thuật nằm trong `docs/design`.
 
 ## 1. Tổng quan dự án
 
@@ -73,11 +70,11 @@ dữ liệu, không ghi đè mất các phiên bản cũ.
   -----------------------------------------------------------------------
   Thành phần                          Công nghệ / lựa chọn
   ----------------------------------- -----------------------------------
-  Frontend công khai                  Next.js, TypeScript, Tailwind CSS
+  Frontend công khai                  Vue 3, Vite, TypeScript, Tailwind CSS
 
-  Admin frontend                      Next.js, TypeScript, Tailwind CSS
+  Admin frontend                      Vue 3, Vite, TypeScript, Tailwind CSS
 
-  Cách triển khai frontend            Static export trên Cloudflare Pages
+  Cách triển khai frontend            Trang tĩnh (SPA) trên Cloudflare Pages
 
   Backend/API                         Cloudflare Workers + TypeScript
 
@@ -407,13 +404,13 @@ thức mâu thuẫn. - Quyền hạn chi tiết và số lượng vai trò admin
 sách lưu trữ tài liệu và thời hạn lưu giữ. - Cơ chế đóng góp hoặc báo
 lỗi dữ liệu từ người dùng công khai.
 
-## 11. Ranh giới phạm vi hiện tại
+## 11. Trạng thái triển khai
 
-**Hiện tại chỉ ở giai đoạn thiết kế.**
+Từ ngày 23/12/2026, dự án chuyển sang triển khai MVP theo yêu cầu của chủ
+dự án. Mô hình dữ liệu, các lựa chọn kỹ thuật chờ duyệt và phần chưa làm
+nằm trong `docs/design/03-mo-hinh-du-lieu-va-kien-truc-mvp.md`.
 
-Chưa thực hiện: - Viết code. - Tạo database hoặc schema vật lý. - Viết
-SQL, migration hoặc seed data. - Tạo repository hoặc cấu hình
-Cloudflare. - Xây dựng API hoặc crawler. - Thiết kế triển khai chi
-tiết. - Deploy website.
+Chưa thực hiện:
 
-Chỉ chuyển sang các công việc trên khi có yêu cầu rõ ràng.
+-   Tạo tài nguyên và cấu hình Cloudflare, deploy.
+-   Chọn nguồn chính thức thí điểm và thu thập dữ liệu thật.
