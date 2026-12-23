@@ -1,0 +1,25 @@
+name: Crawl
+# Chỉ chạy thủ công cho đến khi danh sách nguồn được duyệt.
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Tên file trong crawler/sources, không gồm .json
+        required: true
+permissions:
+  contents: read
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r crawler/requirements.txt
+      - run: python -m uniscore_crawler.run "sources/$SOURCE.json"
+        working-directory: crawler
+        env:
+          SOURCE: ${{ inputs.source }}
+          UNISCORE_API_URL: ${{ vars.UNISCORE_API_URL }}
+          UNISCORE_INGEST_TOKEN: ${{ secrets.UNISCORE_INGEST_TOKEN }}

@@ -1,0 +1,43 @@
+# Repo này public. Đừng dùng "git add -f" với các file bên dưới.
+
+# Bí mật và cấu hình riêng của từng máy
+.env*
+!.env.example
+.dev.vars*
+!.dev.vars.example
+*.pem
+*.key
+*.p12
+credentials*.json
+service-account*.json
+
+# Dữ liệu cục bộ: database có email quản trị, dữ liệu chưa xác minh và nhật ký kiểm toán
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+/backups/
+.wrangler/
+
+# Tài liệu gốc của các trường: chỉ lưu trong R2 riêng tư, không phát hành lại
+/crawler/data/
+/crawler/**/*.pdf
+/crawler/sources/*.local.json
+
+# Công cụ và ghi chú cá nhân
+.claude/
+CLAUDE.local.md
+.vscode/
+.idea/
+.DS_Store
+*.local.md
+
+# File sinh ra khi cài đặt, build, test
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+*.log
+__pycache__/
+.pytest_cache/
+.venv/

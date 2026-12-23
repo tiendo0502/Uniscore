@@ -1,0 +1,50 @@
+{
+  "source_id": "ID nguồn lấy từ trang quản trị",
+  "allowed_hosts": [
+    "tuyensinh.example.edu.vn"
+  ],
+  "documents": [
+    {
+      "url": "https://tuyensinh.example.edu.vn/diem-chuan-2024",
+      "title": "Thông báo điểm chuẩn 2024",
+      "kind": "html",
+      "is_correction": false,
+      "context": {
+        "year": 2024,
+        "score_type": "cutoff"
+      },
+      "columns": {
+        "program_code": [
+          "Mã ngành"
+        ],
+        "program_name": [
+          "Tên ngành",
+          "Ngành đào tạo"
+        ],
+        "combinations": [
+          "Tổ hợp"
+        ]
+      },
+      "score_columns": [
+        {
+          "headers": [
+            "Điểm thi THPT"
+          ],
+          "context": {
+            "method": "thpt_exam",
+            "scale": 30
+          }
+        },
+        {
+          "headers": [
+            "Học bạ"
+          ],
+          "context": {
+            "method": "transcript",
+            "scale": 30
+          }
+        }
+      ]
+    }
+  ]
+}
