@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "uniscore-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // Chưa tạo tài nguyên Cloudflare. Thay database_id sau khi chạy "wrangler d1 create uniscore".
+  "d1_databases": [{ "binding": "DB", "database_name": "uniscore", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }],
+  "r2_buckets": [{ "binding": "DOCS", "bucket_name": "uniscore-documents" }]
+  // Biến cần có khi deploy: ACCESS_TEAM_DOMAIN, ACCESS_AUD (vars) và INGEST_TOKEN (secret).
+}

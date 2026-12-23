@@ -1,0 +1,19 @@
+{
+  "name": "uniscore",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "npm test -w @uniscore/api -w @uniscore/shared",
+    "typecheck": "npm run typecheck --workspaces",
+    "build": "npm run build -w @uniscore/web -w @uniscore/admin",
+    "dev:api": "npm run dev:node -w @uniscore/api",
+    "dev:web": "npm run dev -w @uniscore/web",
+    "dev:admin": "npm run dev -w @uniscore/admin"
+  }
+}
