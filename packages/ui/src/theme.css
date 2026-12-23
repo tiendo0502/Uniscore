@@ -1,0 +1,113 @@
+/* Bảng màu và kiểu chữ chung cho hai ứng dụng. Mã màu chỉ khai báo ở đây. */
+:root {
+  color-scheme: light;
+  --page: #f7f8fa;
+  --surface: #ffffff;
+  --ink: #191919;
+  --muted: #5c6068;
+  --line: #e3e5e9;
+  --control: #7d828b;
+  --primary: #1757ac;
+  --on-primary: #ffffff;
+  --primary-soft: #e8f1fc;
+  --ok: #006c10;
+  --ok-soft: #e4f5e6;
+  --warn: #7a4b00;
+  --warn-soft: #fff2d1;
+  --danger: #b3261e;
+  --danger-soft: #fdeceb;
+  --series: #257de0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface: #191919;
+    --ink: #efefef;
+    --muted: #a6a9af;
+    --line: #303236;
+    --control: #7d828b;
+    --primary: #84b9f3;
+    --on-primary: #0b1a2b;
+    --primary-soft: #14273f;
+    --ok: #6fd072;
+    --ok-soft: #12290f;
+    --warn: #fbc04a;
+    --warn-soft: #2f2307;
+    --danger: #ff9a92;
+    --danger-soft: #371413;
+    --series: #338ced;
+  }
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-series: var(--series);
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--page);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  button,
+  select,
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/* Ô nhập và danh sách chọn dùng thẻ gốc để giữ hành vi quen thuộc trên điện thoại và bàn phím. */
+@utility field {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid var(--control);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.5rem 0.75rem;
+}
+@utility card {
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+@utility link {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
